@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        .cart-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+        }
+        .cart-card {
+            box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,.08);
+            border: none;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .cart-card:hover {
+            box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,.15);
+            transform: translateY(-2px);
+        }
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+        }
+        .quantity-btn:hover {
+            transform: scale(1.1);
+        }
+        .price-highlight {
+            background: linear-gradient(90deg, #28a745, #20c997);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .empty-cart-icon {
+            color: #adb5bd;
+            font-size: 8rem;
+        }
+        .total-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+    </style>
+
+    <title>My Cart | Ecommerce</title>
+</head>
+<body class="bg-light py-5 min-vh-100">
+
+    <div class="container">
+        
+        <!-- CART HERO -->
+        <div class="cart-hero shadow-lg text-center p-5 mb-5 position-relative overflow-hidden">
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.08);"></div>
+            <div class="position-relative">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-shopping-cart position-relative me-3" style="top: 2px;"></i>
+                    Shopping Cart
+                </h1>
+                {% if items %}
+                    <p class="lead fs-4 mb-0 opacity-95">
+                        {{ items|length }} item{{ items|length|pluralize }} in your cart
+                    </p>
+                {% else %}
+                    <p class="lead fs-4 mb-0 opacity-95">Your cart is waiting to be filled</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if items %}
+            <!-- CART ITEMS -->
+            <div class="row g-4 mb-5">
+                {% for item in items %}
+                    <div class="col-xl-4 col-lg-6 col-md-12">
+                        <div class="card cart-card h-100">
+                            <!-- PRODUCT IMAGE & NAME -->
+                            <div class="row g-0 h-100">
+                                <div class="col-md-4">
+                                    <a href="{% url 'product_detail' item.product.slug %}">
+                                        {% if item.product.images.all %}
+                                            <img src="{{ item.product.images.first.image.url }}" 
+                                                 class="card-img h-100 w-100 rounded-start" 
+                                                 style="object-fit: cover;" alt="{{ item.product.product_name }}">
+                                        {% else %}
+                                            <img src="{% static 'images/no-image.png' %}" 
+                                                 class="card-img h-100 w-100 rounded-start" 
+                                                 style="object-fit: cover;" alt="No image">
+                                        {% endif %}
+                                    </a>
+                                </div>
+                                
+                                <div class="col-md-8">
+                                    <div class="card-body d-flex flex-column h-100 p-4">
+                                        <!-- PRODUCT INFO -->
+                                        <div class="flex-grow-1">
+                                            <h6 class="card-title fw-bold mb-3">
+                                                <a href="{% url 'product_detail' item.product.slug %}" class="text-dark text-decoration-none">
+                                                    {{ item.product.product_name }}
+                                                </a>
+                                            </h6>
+                                            
+                                            <!-- PRICE PER ITEM -->
+                                            <div class="mb-4">
+                                                <span class="h5 price-highlight fw-bold mb-0">
+                                                    ₹{{ item.product.price }}
+                                                </span>
+                                                <small class="text-muted"> / unit</small>
+                                            </div>
+
+                                            <!-- QUANTITY CONTROLS -->
+                                            <div class="d-flex align-items-center mb-4">
+                                                <label class="fw-semibold me-3 mb-0 small">Qty:</label>
+                                                <div class="input-group input-group-sm" style="max-width: 150px;">
+                                                    <a href="{% url 'decrease_quantity' item.id %}" 
+                                                       class="btn btn-outline-secondary quantity-btn border-end-0">
+                                                        <i class="fas fa-minus"></i>
+                                                    </a>
+                                                    <span class="form-control text-center fw-bold bg-white border-0 py-2 px-3">
+                                                        {{ item.quantity }}
+                                                    </span>
+                                                    <a href="{% url 'increase_quantity' item.id %}" 
+                                                       class="btn btn-outline-secondary quantity-btn border-start-0">
+                                                        <i class="fas fa-plus"></i>
+                                                    </a>
+                                                </div>
+                                            </div>
+
+                                            <!-- SUBTOTAL -->
+                                            <div class="mb-3">
+                                                <h6 class="fw-bold text-success mb-0">
+                                                    Subtotal: <span class="price-highlight">₹{{ item.subtotal }}</span>
+                                                </h6>
+                                            </div>
+                                        </div>
+
+                                        <!-- REMOVE BUTTON -->
+                                        <div class="mt-auto">
+                                            <a href="{% url 'remove_item' item.id %}" 
+                                               class="btn btn-outline-danger btn-sm w-100 rounded-pill py-2 shadow-sm"
+                                               onclick="return confirm('Remove {{ item.product.product_name }}?')">
+                                                <i class="fas fa-trash me-2"></i>Remove Item
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!-- TOTAL & CHECKOUT -->
+            <div class="row justify-content-center">
+                <div class="col-xl-8 col-lg-10">
+                    <div class="total-section p-4 px-md-5 shadow-lg">
+                        <div class="row align-items-center g-4">
+                            <div class="col-md-8">
+                                <h3 class="h2 fw-bold mb-2">
+                                    <i class="fas fa-receipt text-success me-2"></i>
+                                    Order Summary
+                                </h3>
+                                <p class="lead mb-0 text-muted">
+                                    {{ items|length }} item{{ items|length|pluralize }} • 
+                                    Free shipping • Secure checkout
+                                </p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <div class="h3 fw-bold price-highlight mb-3 fs-1">
+                                    ₹{{ total }}
+                                </div>
+                                <a href="{% url 'checkout_view' %}" 
+                                   class="btn btn-success btn-lg w-100 rounded-pill py-3 shadow-lg fw-bold fs-6">
+                                    <i class="fas fa-credit-card me-2"></i>
+                                    Proceed to Checkout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        {% else %}
+            <!-- EMPTY CART -->
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10 text-center py-5 my-5">
+                    <div class="card border-0 shadow-xl rounded-4 p-5">
+                        <div class="empty-cart-icon mb-4">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h2 class="display-5 fw-bold text-muted mb-4">Your cart is empty</h2>
+                        <p class="lead text-muted mb-5">Looks like you haven't added anything to your cart yet</p>
+                        
+                        <div class="d-grid gap-3 d-md-flex justify-content-center">
+                            <a href="{% url 'product_list' %}" class="btn btn-primary btn-lg px-6 py-3 rounded-pill shadow-lg">
+                                <i class="fas fa-th-large me-2"></i>Start Shopping
+                            </a>
+                            <a href="{% url 'main_home' %}" class="btn btn-outline-primary btn-lg px-6 py-3 rounded-pill shadow-lg">
+                                <i class="fas fa-home me-2"></i>Browse Home
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- CONTINUE SHOPPING -->
+        <div class="text-center py-5">
+            <a href="{% url 'product_list' %}" class="btn btn-outline-secondary btn-lg px-6 py-3 rounded-pill shadow-sm">
+                <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+            </a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

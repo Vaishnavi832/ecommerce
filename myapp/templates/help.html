@@ -1,0 +1,427 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Help Center | Prime Buy - Get Support Fast</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+:root {
+--primary-color: #ff6b6b;
+--secondary-color: #4ecdc4;
+--dark-color: #2c3e50;
+}
+body {
+font-family: "Poppins", sans-serif;
+}
+
+.navbar-custom {
+background: linear-gradient(135deg, rgba(44, 62, 80, 0.97), rgba(52, 73, 94, 0.97)) !important;
+backdrop-filter: blur(25px);
+border-bottom: 1px solid rgba(255,255,255,0.15);
+box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+position: fixed;
+top: 0;
+width: 100%;
+z-index: 1030;
+}
+
+.navbar-brand {
+color: white !important;
+font-weight: 700 !important;
+font-size: 1.8rem !important;
+text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.nav-link {
+color: rgba(255,255,255,0.9) !important;
+font-weight: 500 !important;
+transition: all 0.3s ease !important;
+}
+
+.nav-link:hover {
+color: #ff6b6b !important;
+transform: translateY(-2px) !important;
+}
+
+.navbar-toggler-icon {
+filter: brightness(0) invert(1);
+}
+
+/* Add top padding to body to account for fixed navbar */
+body { padding-top: 80px; }
+
+.help-hero {
+background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+color: white;
+padding: 120px 0 80px; /* Increased top padding */
+margin-top: 0 !important;
+}
+
+.search-help {
+max-width: 600px;
+background: rgba(255,255,255,0.95);
+backdrop-filter: blur(20px);
+border-radius: 50px;
+border: 2px solid rgba(255,255,255,0.3);
+margin: 0 auto 40px;
+box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.help-category {
+background: white;
+border-radius: 20px;
+padding: 40px 30px;
+text-align: center;
+box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+height: 100%;
+border: 1px solid rgba(255,255,255,0.2);
+}
+
+.help-category:hover {
+transform: translateY(-15px) scale(1.02);
+box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+}
+
+.help-category i {
+font-size: 4rem;
+background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 25px;
+filter: drop-shadow(0 10px 20px rgba(255,107,107,0.3));
+}
+
+.help-category h5 {
+color: var(--dark-color);
+font-weight: 700;
+font-size: 1.3rem;
+}
+
+.faq-item {
+border: none;
+border-radius: 20px;
+margin-bottom: 25px;
+overflow: hidden;
+box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+background: white;
+}
+
+.faq-header {
+background: linear-gradient(135deg, #f8f9ff 0%, #e8f4f8 100%);
+padding: 25px 35px;
+cursor: pointer;
+transition: all 0.3s ease;
+border: none;
+}
+
+.faq-header:hover {
+background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+transform: translateX(10px);
+}
+
+.faq-content {
+padding: 0 35px 35px;
+display: none;
+background: white;
+}
+
+.faq-content.show {
+display: block;
+animation: slideDown 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@keyframes slideDown {
+from { opacity: 0; transform: translateY(-20px); max-height: 0; }
+to { opacity: 1; transform: translateY(0); max-height: 200px; }
+}
+
+.transition-icon {
+transition: transform 0.3s ease;
+color: var(--dark-color);
+}
+
+.contact-card {
+background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+border-radius: 30px;
+color: white;
+padding: 60px 40px;
+box-shadow: 0 30px 60px rgba(240,147,251,0.3);
+position: relative;
+overflow: hidden;
+}
+
+.contact-card::before {
+content: '';
+position: absolute;
+top: -50%;
+right: -50%;
+width: 200%;
+height: 200%;
+background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+0% { transform: rotate(0deg); }
+100% { transform: rotate(360deg); }
+}
+
+.btn-outline-light:hover {
+border-color: #ff6b6b;
+color: #ff6b6b;
+}
+
+@media (max-width: 768px) {
+body { padding-top: 70px; }
+.help-hero { padding: 100px 0 60px; }
+.help-category { padding: 30px 20px; }
+}
+</style>
+</head>
+<body>
+<!-- Fixed Navigation - FULLY VISIBLE -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+<div class="container">
+<a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+<i class="fa-solid fa-rocket fa-2x text-white"></i>
+<span class="text-white fw-bold fs-4">Prime Buy</span>
+</a>
+
+<button class="navbar-toggler border-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav mx-auto">
+<li class="nav-item">
+<a class="nav-link mx-3 fw-medium" href="{% url 'category_products' 'women' %}">Women</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-3 fw-medium" href="{% url 'category_products' 'men' %}">Men</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-3 fw-medium" href="{% url 'category_products' 'kids' %}">Kids</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-3 fw-medium" href="{% url 'category_products' 'beauty' %}">Beauty</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-3 fw-medium" href="{% url 'category_products' 'electronics' %}">Electronics</a>
+</li>
+<li class="nav-item">
+<a class="nav-link mx-3 fw-medium" href="{% url 'category_products' 'footwear' %}">Footwear</a>
+</li>
+</ul>
+
+<div class="d-flex align-items-center gap-3">
+<a href="{% url 'wishlist' %}" class="text-white p-3 rounded-circle hover-icon" style="font-size: 1.4rem; transition: all 0.3s ease;">
+<i class="fa-solid fa-heart"></i>
+</a>
+<a href="{% url 'cart_view' %}" class="text-white p-3 rounded-circle hover-icon" style="font-size: 1.4rem; transition: all 0.3s ease;">
+<i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+{% if user.is_authenticated %}
+<div class="dropdown">
+<a class="btn btn-outline-light dropdown-toggle rounded-pill px-4 py-2 shadow-sm fw-medium"
+href="#" role="button" data-bs-toggle="dropdown" style="border: 2px solid rgba(255,255,255,0.8) !important;">
+<i class="fa-solid fa-user me-2"></i>{{ user.username }}
+</a>
+<ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg" style="background: rgba(255,255,255,0.98); backdrop-filter: blur(20px); border-radius: 20px;">
+<li><a class="dropdown-item py-3 px-4 fw-medium" href="{% url 'profile' %}"><i class="fa-solid fa-user me-2 text-primary"></i>Your Account</a></li>
+<li><a class="dropdown-item py-3 px-4 fw-medium text-danger" href="{% url 'logout' %}"><i class="fa-solid fa-sign-out-alt me-2"></i>Logout</a></li>
+</ul>
+</div>
+{% else %}
+<a href="{% url 'login' %}" class="btn btn-outline-light me-2 rounded-pill px-4 py-2 shadow-sm fw-medium" style="border: 2px solid rgba(255,255,255,0.8) !important;">Login</a>
+<a href="{% url 'register' %}" class="btn btn-warning rounded-pill px-4 py-2 shadow-lg fw-semibold text-dark">Join Now</a>
+{% endif %}
+</div>
+</div>
+</div>
+</nav>
+
+<!-- Help Hero -->
+<section class="help-hero text-center position-relative">
+<div class="container position-relative z-2">
+<h1 class="display-3 fw-bold mb-4 text-white" style="text-shadow: 0 4px 20px rgba(0,0,0,0.5);">Help Center</h1>
+<p class="lead fs-4 mb-5 opacity-95 text-white" style="text-shadow: 0 2px 10px rgba(0,0,0,0.3);">Find answers to your questions or get help fast</p>
+
+<!-- Search Bar -->
+<div class="search-help shadow-lg">
+<div class="input-group">
+<span class="input-group-text bg-transparent border-0 px-4">
+<i class="fa-solid fa-magnifying-glass fs-4 text-muted"></i>
+</span>
+<input type="text" class="form-control border-0 fs-5 px-4 py-3 fw-medium"
+placeholder="Search for answers, orders, refunds..." style="color: #2c3e50 !important;">
+</div>
+</div>
+</div>
+</section>
+
+<!-- Help Categories -->
+<section class="py-5 bg-light">
+<div class="container">
+<div class="row g-4 text-center">
+<div class="col-lg-3 col-md-6">
+<a href="#orders" class="help-category text-decoration-none">
+<i class="fa-solid fa-box-open"></i>
+<h5 class="fw-bold mt-3 mb-2">Orders & Delivery</h5>
+<p class="text-muted mb-0">Track orders, delivery status, shipping</p>
+</a>
+</div>
+<div class="col-lg-3 col-md-6">
+<a href="#returns" class="help-category text-decoration-none">
+<i class="fa-solid fa-arrow-rotate-left"></i>
+<h5 class="fw-bold mt-3 mb-2">Returns & Refunds</h5>
+<p class="text-muted mb-0">Return policy, refund process</p>
+</a>
+</div>
+<div class="col-lg-3 col-md-6">
+<a href="#payments" class="help-category text-decoration-none">
+<i class="fa-solid fa-credit-card"></i>
+<h5 class="fw-bold mt-3 mb-2">Payments</h5>
+<p class="text-muted mb-0">Payment methods, issues, wallets</p>
+</a>
+</div>
+<div class="col-lg-3 col-md-6">
+<a href="#account" class="help-category text-decoration-none">
+<i class="fa-solid fa-user-shield"></i>
+<h5 class="fw-bold mt-3 mb-2">Account & Profile</h5>
+<p class="text-muted mb-0">Manage account, addresses, security</p>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="py-5 bg-gradient" style="background: linear-gradient(135deg, #f8f9ff 0%, #e8f4f8 100%);">
+<div class="container">
+<h2 class="display-5 fw-bold text-center mb-5 text-dark" style="text-shadow: 0 2px 4px rgba(0,0,0,0.1);">Frequently Asked Questions</h2>
+<div class="row justify-content-center">
+<div class="col-lg-9 col-xl-8">
+<div class="faq-item">
+<div class="faq-header d-flex justify-content-between align-items-center" onclick="toggleFaq(this)">
+<span class="fw-semibold fs-5"><i class="fa-solid fa-circle-question me-3 text-primary"></i>How can I track my order?</span>
+<i class="fa-solid fa-chevron-down transition-icon fs-5"></i>
+</div>
+<div class="faq-content">
+<p class="mb-0 fs-6 text-muted lh-lg">Go to "My Orders" in your account dashboard. Click on the specific order you want to track. You'll see real-time delivery status with estimated arrival time and delivery partner details.</p>
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-header d-flex justify-content-between align-items-center" onclick="toggleFaq(this)">
+<span class="fw-semibold fs-5"><i class="fa-solid fa-circle-question me-3 text-primary"></i>What is your return policy?</span>
+<i class="fa-solid fa-chevron-down transition-icon fs-5"></i>
+</div>
+<div class="faq-content">
+<p class="mb-0 fs-6 text-muted lh-lg">We offer 30-day hassle-free returns on all products. Items must be unused with original packaging and tags. Initiate returns directly from "My Orders" section with our easy 3-click process.</p>
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-header d-flex justify-content-between align-items-center" onclick="toggleFaq(this)">
+<span class="fw-semibold fs-5"><i class="fa-solid fa-circle-question me-3 text-primary"></i>How long does delivery take?</span>
+<i class="fa-solid fa-chevron-down transition-icon fs-5"></i>
+</div>
+<div class="faq-content">
+<p class="mb-0 fs-6 text-muted lh-lg"><strong>Metro cities:</strong> 1-2 days | <strong>Tier 1:</strong> 2-4 days | <strong>Tier 2/3:</strong> 4-7 days. Free delivery on orders above ₹999 across 20,000+ pin codes.</p>
+</div>
+</div>
+<div class="faq-item">
+<div class="faq-header d-flex justify-content-between align-items-center" onclick="toggleFaq(this)">
+<span class="fw-semibold fs-5"><i class="fa-solid fa-circle-question me-3 text-primary"></i>Is my payment secure?</span>
+<i class="fa-solid fa-chevron-down transition-icon fs-5"></i>
+</div>
+<div class="faq-content">
+<p class="mb-0 fs-6 text-muted lh-lg">100% secure with SSL encryption and PCI DSS compliance. We accept all major cards, UPI, net banking, wallets (Paytm, PhonePe, GPay), and cash on delivery. Your data is protected.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Contact Card -->
+<section class="py-5 overflow-hidden position-relative">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-10 col-xl-8">
+<div class="contact-card text-center position-relative">
+<i class="fa-solid fa-headset fa-4x mb-4 position-relative" style="text-shadow: 0 4px 20px rgba(0,0,0,0.3);"></i>
+<h2 class="display-5 fw-bold mb-4 position-relative">Need Personal Help?</h2>
+<p class="lead mb-5 opacity-95 position-relative fs-4">Our support team is here for you 24/7</p>
+<div class="row g-4 position-relative">
+<div class="col-md-6">
+<div class="bg-white bg-opacity-25 backdrop-blur-lg rounded-4 p-4 shadow-lg">
+<h5 class="fw-bold mb-2"><i class="fa-solid fa-phone me-3 text-white-75"></i>+91 98765 43210</h5>
+<p class="mb-0 fw-medium text-white-75">Call us anytime<br><small class="opacity-75">Mon-Sun 24/7</small></p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="bg-white bg-opacity-25 backdrop-blur-lg rounded-4 p-4 shadow-lg">
+<h5 class="fw-bold mb-2"><i class="fa-solid fa-envelope me-3 text-white-75"></i>support@primebuy.com</h5>
+<p class="mb-0 fw-medium text-white-75">Email support<br><small class="opacity-75">Reply within 2 hours</small></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Simple Footer -->
+<footer class="bg-dark text-white py-4">
+<div class="container">
+<div class="text-center">
+<p class="mb-0 opacity-75">&copy; 2026 Prime Buy. All rights reserved. | Made with ❤️ in India</p>
+</div>
+</div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function toggleFaq(header) {
+const content = header.nextElementSibling;
+const icon = header.querySelector('.transition-icon');
+
+// Toggle content
+content.classList.toggle('show');
+
+// Rotate icon
+if (content.classList.contains('show')) {
+icon.style.transform = 'rotate(180deg)';
+} else {
+icon.style.transform = 'rotate(0deg)';
+}
+}
+
+// Smooth hover for icons
+document.querySelectorAll('.hover-icon').forEach(icon => {
+icon.addEventListener('mouseenter', function() {
+this.style.transform = 'scale(1.2) rotate(10deg)';
+this.style.background = 'rgba(255,107,107,0.2)';
+});
+icon.addEventListener('mouseleave', function() {
+this.style.transform = 'scale(1)';
+this.style.background = 'transparent';
+});
+});
+</script>
+</body>
+</html>

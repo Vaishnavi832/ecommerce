@@ -1,0 +1,273 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        .checkout-hero {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border-radius: 25px;
+            color: white;
+            box-shadow: 0 20px 40px rgba(40, 167, 69, 0.3);
+        }
+        .form-floating-custom label {
+            font-weight: 500;
+            color: #495057;
+        }
+        .form-floating-custom input:focus ~ label,
+        .form-floating-custom textarea:focus ~ label {
+            color: #28a745;
+        }
+        .summary-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .place-order-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 1.25rem 2.5rem;
+            border-radius: 50px;
+            box-shadow: 0 15px 35px rgba(255,107,107,0.4);
+            transition: all 0.3s ease;
+        }
+        .place-order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 45px rgba(255,107,107,0.5);
+        }
+        .security-badges {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+
+    <title>Checkout | Ecommerce</title>
+</head>
+<body class="bg-light py-5 min-vh-100">
+
+    <div class="container">
+        
+        <!-- CHECKOUT HERO -->
+        <div class="checkout-hero shadow-xl text-center p-5 mb-5 position-relative overflow-hidden">
+            <div class="position-absolute top-0 start-0 w-100 h-100" style="background: rgba(0,0,0,0.08);"></div>
+            <div class="position-relative">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-shopping-bag position-relative me-3" style="top: 2px;"></i>
+                    Final Checkout
+                </h1>
+                <p class="lead fs-4 mb-0 opacity-95">Enter your details to complete your order securely</p>
+            </div>
+        </div>
+
+        <!-- CHECKOUT FORM & SUMMARY -->
+        <div class="row g-5 mb-5">
+            
+            <!-- BILLING FORM -->
+            <div class="col-lg-8">
+                <div class="card shadow-xl border-0 rounded-4">
+                    <div class="card-header bg-white border-0 rounded-top-4 py-4">
+                        <h3 class="h3 fw-bold mb-0">
+                            <i class="fas fa-user text-success me-2"></i>
+                            Billing Details
+                        </h3>
+                    </div>
+                    <div class="card-body p-5">
+                        <form id="checkout-form">
+                            {% csrf_token %}
+                            
+                            <div class="row g-4">
+                                <!-- Full Name -->
+                                <div class="col-md-6">
+                                    <div class="form-floating form-floating-custom mb-0">
+                                        <input type="text" class="form-control form-control-lg rounded-4 shadow-sm" 
+                                               id="full_name" name="full_name" placeholder="Full Name" required>
+                                        <label for="full_name">Full Name *</label>
+                                    </div>
+                                </div>
+
+                                <!-- Phone -->
+                                <div class="col-md-6">
+                                    <div class="form-floating form-floating-custom mb-0">
+                                        <input type="tel" class="form-control form-control-lg rounded-4 shadow-sm" 
+                                               id="phone" name="phone" placeholder="Phone" required>
+                                        <label for="phone">Phone Number *</label>
+                                    </div>
+                                </div>
+
+                                <!-- Address -->
+                                <div class="col-12">
+                                    <div class="form-floating form-floating-custom">
+                                        <textarea class="form-control rounded-4 shadow-sm" id="address" 
+                                                  name="address" placeholder="Address" style="height: 120px;" required></textarea>
+                                        <label for="address">Full Address *</label>
+                                    </div>
+                                </div>
+
+                                <!-- City & State -->
+                                <div class="col-md-6">
+                                    <div class="form-floating form-floating-custom mb-0">
+                                        <input type="text" class="form-control form-control-lg rounded-4 shadow-sm" 
+                                               id="city" name="city" placeholder="City" required>
+                                        <label for="city">City *</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating form-floating-custom mb-0">
+                                        <input type="text" class="form-control form-control-lg rounded-4 shadow-sm" 
+                                               id="state" name="state" placeholder="State" required>
+                                        <label for="state">State *</label>
+                                    </div>
+                                </div>
+
+                                <!-- Pincode -->
+                                <div class="col-md-6">
+                                    <div class="form-floating form-floating-custom">
+                                        <input type="number" class="form-control form-control-lg rounded-4 shadow-sm" 
+                                               id="pincode" name="pincode" placeholder="Pincode" required>
+                                        <label for="pincode">Pincode *</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ORDER SUMMARY -->
+            <div class="col-lg-4">
+                <div class="summary-card shadow-xl p-4 h-100 rounded-4 sticky-top" style="top: 20px;">
+                    <h4 class="fw-bold mb-4 pb-2 border-bottom">
+                        <i class="fas fa-receipt text-success me-2"></i>
+                        Order Summary
+                    </h4>
+                    
+                    <!-- ITEMS -->
+                    <div class="summary-items mb-4">
+                        {% for item in cart_items %}
+                            <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                                <div>
+                                    <div class="fw-semibold">{{ item.product.name }}</div>
+                                    <small class="text-muted">× {{ item.quantity }}</small>
+                                </div>
+                                <div class="fw-bold">₹{{ item.subtotal|floatformat:2 }}</div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- TOTAL -->
+                    <div class="border-top pt-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <span class="h4 fw-bold mb-0">Total Amount</span>
+                            <span class="h2 fw-bold price-highlight mb-0">₹{{ total|floatformat:2 }}</span>
+                        </div>
+                        
+                        <!-- PLACE ORDER BUTTON -->
+                        <button type="button" id="pay-btn" class="place-order-btn text-white w-100 shadow-xl mb-3">
+                            <i class="fas fa-lock-open me-2"></i>
+                            Place Secure Order
+                        </button>
+
+                        <!-- SECURITY -->
+                        <div class="security-badges p-3 rounded-3 mb-3">
+                            <div class="row text-center g-2">
+                                <div class="col-4">
+                                    <i class="fas fa-shield-alt fa-lg text-success mb-1 d-block"></i>
+                                    <small>Secure</small>
+                                </div>
+                                <div class="col-4">
+                                    <i class="fas fa-truck fa-lg text-primary mb-1 d-block"></i>
+                                    <small>Fast Delivery</small>
+                                </div>
+                                <div class="col-4">
+                                    <i class="fas fa-undo fa-lg text-info mb-1 d-block"></i>
+                                    <small>Easy Returns</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTINUE SHOPPING -->
+        <div class="text-center py-5">
+            <a href="{% url 'product_list' %}" class="btn btn-outline-secondary btn-lg px-6 py-3 rounded-pill shadow-sm">
+                <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+            </a>
+        </div>
+    </div>
+
+    <!-- RAZORPAY -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <!-- CHECKOUT SCRIPT -->
+    <script>
+        document.getElementById("pay-btn").onclick = function () {
+            // Validate form
+            const form = document.getElementById('checkout-form');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Collect form data
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData);
+
+            // Show loading
+            const btn = document.getElementById('pay-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+            btn.disabled = true;
+
+            fetch("{% url 'start_payment' %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}",
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    amount: "{{ total }}",
+                    billing_data: data
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                var options = {
+                    "key": data.key,
+                    "amount": data.amount,
+                    "currency": "INR",
+                    "order_id": data.order_id,
+                    "prefill": {
+                        "name": data.full_name,
+                        "contact": data.phone
+                    },
+                    "theme": { "color": "#28a745" },
+                    "handler": function (response) {
+                        window.location.href = `/orders/payment-success/?razorpay_payment_id=${response.razorpay_payment_id}&razorpay_order_id=${response.razorpay_order_id}`;
+                    }
+                };
+                var rzp = new Razorpay(options);
+                rzp.open();
+            })
+            .catch(error => {
+                alert('Payment initiation failed. Please try again.');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        };
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

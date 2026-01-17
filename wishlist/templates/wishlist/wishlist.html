@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        .wishlist-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            color: white;
+        }
+        .wishlist-card {
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 0.125rem 0.5rem rgba(0,0,0,.08);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .wishlist-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.75rem 1.5rem rgba(0,0,0,.12) !important;
+        }
+        .wishlist-img {
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .wishlist-card:hover .wishlist-img {
+            transform: scale(1.03);
+        }
+        .price-badge {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            font-size: 1.1rem;
+        }
+        .empty-heart {
+            color: #adb5bd;
+            font-size: 5rem;
+            opacity: 0.6;
+        }
+        .hero-overlay { opacity: 0.05; }
+    </style>
+
+    <title>My Wishlist | Ecommerce</title>
+</head>
+<body class="bg-light py-4">
+
+    <div class="container">
+
+        <!-- WISHLIST HERO - Clean & Minimal -->
+        <div class="wishlist-hero shadow-lg text-center p-4 mb-5">
+            <div class="position-relative">
+                <h2 class="h1 fw-bold mb-2">
+                    <i class="fas fa-heart me-2 text-white-50"></i>
+                    My Wishlist
+                </h2>
+                <p class="fs-5 opacity-90 mb-0">Your favorite items</p>
+                {% if wishlist_items %}
+                    <div class="mt-3">
+                        <span class="badge bg-light text-dark px-4 py-2 rounded-pill shadow-sm">
+                            <i class="fas fa-heart-fill me-1 text-danger"></i>
+                            {{ wishlist_items|length }} items
+                        </span>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- WISHLIST ITEMS -->
+        {% if wishlist_items %}
+            <div class="row g-4 mb-5">
+                {% for item in wishlist_items %}
+                    <div class="col-lg-3 col-md-6 col-sm-12">
+                        <div class="card wishlist-card h-100">
+                            <a href="{% url 'product_detail' item.product.slug %}" class="text-decoration-none stretch-link">
+                                <!-- IMAGE -->
+                                <div class="overflow-hidden rounded-top">
+                                    {% if item.product.images.all %}
+                                        <img src="{{ item.product.images.first.image.url }}" 
+                                             class="card-img-top wishlist-img w-100" 
+                                             alt="{{ item.product.product_name }}">
+                                    {% else %}
+                                        <img src="{% static 'images/no-image.png' %}" 
+                                             class="card-img-top wishlist-img w-100" alt="No image">
+                                    {% endif %}
+                                </div>
+                                
+                                <!-- CONTENT -->
+                                <div class="card-body p-3">
+                                    <h6 class="card-title fw-semibold mb-2 lh-sm">
+                                        {{ item.product.product_name|truncatechars:40 }}
+                                    </h6>
+                                    
+                                    <!-- PRICE -->
+                                    <div class="mb-3">
+                                        <span class="badge price-badge px-3 py-2 fw-bold">
+                                            ₹{{ item.product.price }}
+                                        </span>
+                                    </div>
+
+                                    <!-- RATING -->
+                                    <div class="mb-2">
+                                        {% with avg=item.product.average_rating %}
+                                            <small class="text-muted">
+                                                {% for i in "12345" %}
+                                                    {% if forloop.counter <= avg %}
+                                                        <i class="fas fa-star text-warning me-1"></i>
+                                                    {% else %}
+                                                        <i class="fas fa-star text-muted me-1"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                                {{ avg|floatformat:1 }}/5
+                                            </small>
+                                        {% endwith %}
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- REMOVE BUTTON -->
+                            <div class="card-footer p-3 bg-transparent border-top-0">
+                                <a href="{% url 'remove_from_wishlist' item.product.id %}" 
+                                   class="btn btn-outline-danger btn-sm w-100 rounded-pill fw-medium py-1 shadow-sm"
+                                   onclick="return confirm('Remove from wishlist?')">
+                                    <i class="fas fa-times me-1"></i>Remove
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+        {% else %}
+            <!-- EMPTY STATE - Clean Design -->
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8 text-center py-5 my-5">
+                    <div class="card border-0 shadow-lg rounded-4 p-5">
+                        <div class="empty-heart mb-4">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="h2 fw-bold text-muted mb-3">No items in wishlist</h3>
+                        <p class="lead text-muted mb-4">Start adding products you love!</p>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-center">
+                            <a href="{% url 'product_list' %}" class="btn btn-primary px-5 py-2 rounded-pill shadow-sm">
+                                <i class="fas fa-th-large me-2"></i>Shop Now
+                            </a>
+                            <a href="{% url 'main_home' %}" class="btn btn-outline-primary px-5 py-2 rounded-pill shadow-sm">
+                                <i class="fas fa-home me-2"></i>Browse Home
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- CONTINUE SHOPPING BUTTON -->
+        <div class="text-center py-4">
+            <a href="{% url 'product_list' %}" class="btn btn-outline-primary px-5 py-2 rounded-pill shadow-sm">
+                <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

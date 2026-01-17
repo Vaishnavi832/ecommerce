@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prime Buy | Home</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <span>Prime Buy</span>
+    </div>
+
+    <nav>
+      <a href="#women">Women</a>
+      <a href="#men">Men</a>
+      <a href="#kids">Kids</a>
+      <a href="#beauty">Beauty</a>
+      <a href="#electronics">Electronics</a>
+      <a href="#footwear">Footwear</a>
+    </nav>
+
+    <div class="nav-icons">
+  
+  <!-- Search Bar -->
+  <form class="search-bar" action="/search/" method="get">
+    <input type="text" name="q" placeholder="Search products..." />
+    <button type="submit">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+  </form>
+
+  <a href="#"><i class="fa-regular fa-heart"></i><span>Wishlist</span></a>
+  <a href="#"><i class="fa-solid fa-cart-shopping"></i><span>Cart</span></a>
+  <a href="{% url 'login' %}" class="login-btn">
+  <i class="fa-regular fa-user"></i>  Login
+</a>
+<a href="{% url 'register' %}" class="login-btn">
+  <i class="fa-regular fa-user"></i> Register 
+</a>
+
+
+
+</div>
+
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Shop Smarter with <span>Prime Buy</span></h1>
+    <p>Fashion • Beauty • Electronics • Lifestyle</p>
+     <button class="hero-btn">
+          <i class="fa-solid fa-cart-shopping" style="margin-right: 10px"></i>
+          Start Shopping
+        </button>
+  </section>
+
+  <!-- CATEGORY SECTIONS -->
+  <section id="women" class="category">
+    <h2>Women's Collection</h2>
+    <div class="carousel">
+      <div class="slides">
+        <img src="https://mangalamdesigner.com/wp-content/uploads/2025/03/summer-website-banner-pc-1.png" />
+        <img src="https://stado.in/cdn/shop/articles/blog_1.jpg?v=1681458148" />
+        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446" />
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c" />
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f" />
+      </div>
+    </div>
+  </section>
+
+  <section id="men" class="category alt">
+    <h2>Men's Collection</h2>
+    <div class="carousel">
+      <div class="slides">
+       <img src="https://img.freepik.com/free-photo/smiley-man-thrift-store-front-view_23-2150082917.jpg?semt=ais_hybrid&w=740&q=80" />
+        <img src="https://images01.nicepagecdn.com/page/10/92/website-design-preview-109210.jpg" />
+        <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c" />
+        <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e" />
+        <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce" />
+      </div>
+    </div>
+  </section>
+
+  <section id="kids" class="category">
+    <h2>Kids Collection</h2>
+    <div class="carousel">
+      <div class="slides">
+        <img src="https://www.atun.in/wp-content/uploads/2023/10/discount-on-website.png" />
+        <img src="https://littlecollars.com/cdn/shop/files/Website_Banner.jpg?v=1750400981&width=3840" />
+        <img src="https://images-wixmp-530a50041672c69d335ba4cf.wixmp.com/templates/image/023edb51a0b640f3919a819b06a295d4.jpg" />
+        <img src="https://cdn2.momjunction.com/wp-content/uploads/2014/07/Babycouture.jpg.webp" />
+        <img src="https://res.cloudinary.com/sagacity/image/upload/v1631568976/bootyland_EllieLillstrom_3T9A0259_gkv0q5.jpg" />
+      </div>
+    </div>
+  </section>
+
+  <section id="beauty" class="category alt">
+    <h2>Beauty & Care</h2>
+    <div class="carousel">
+      <div class="slides">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9" />
+        <img src="https://img.freepik.com/free-photo/various-cosmetics-types-scattered-beige-table_23-2148047013.jpg?semt=ais_hybrid&w=740&q=80" />
+        <img src="https://images-wixmp-530a50041672c69d335ba4cf.wixmp.com/templates/image/96cfae300fba602e6ea199e8a00c3f47052f935ec9a4d22277c0c88d0744215f1683020443094.jpg" />
+        <img src="https://img.freepik.com/free-photo/model-career-kit-still-life_23-2150217985.jpg?semt=ais_hybrid&w=740&q=80" />
+        <img src="https://images01.nicepagecdn.com/page/45/94/website-template-preview-45949.jpg" />
+      </div>
+    </div>
+  </section>
+
+  <section id="electronics" class="category">
+    <h2>Electronics</h2>
+    <div class="carousel">
+      <div class="slides">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" />
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853" />
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" />
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" />
+        <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944" />
+      </div>
+    </div>
+  </section>
+
+  <section id="footwear" class="category alt">
+    <h2>Footwear</h2>
+    <div class="carousel">
+      <div class="slides">
+        <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77" />
+        <img src="https://www.saintg.in/cdn/shop/collections/heels.jpg?v=1745139374&width=2400" />
+        <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2" />
+        <img src="https://cdn.prod.website-files.com/670cac49528bf16270018416/670cac49528bf162700187b0_kia.webp" />
+        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a" />
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>Prime Buy</h3>
+        <p>Your one-stop destination for fashion, beauty, electronics, and more.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Offers</a>
+        <a href="#">Help</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: support@primebuy.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <div class="socials">
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-twitter"></i>
+        </div>
+      </div>
+    </div>
+    <p class="copy">© 2025 Prime Buy. All rights reserved.</p>
+  </footer>
+
+  <!-- JS (correct place) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'carousel.js' %}"></script>
+
+</body>
+</html>
+
